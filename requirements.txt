@@ -1,0 +1,23 @@
+# --- Data Manipulation & Math ---
+pandas
+numpy
+scipy
+
+# --- PDF & Text Extraction ---
+PyMuPDF
+pdfplumber
+
+# --- APIs & LLMs ---
+requests
+groq
+google-generativeai
+
+# --- Machine Learning & MCDM ---
+scikit-learn
+
+# --- Data Visualization ---
+matplotlib
+seaborn
+
+# --- Deployment (Prévu pour la suite) ---
+streamlit
