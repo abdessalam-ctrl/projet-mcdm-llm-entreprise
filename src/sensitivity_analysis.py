@@ -11,8 +11,8 @@ import seaborn as sns
 from pathlib import Path
 
 # --- CONFIGURATION ---
-INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/matrice_mcdm_finale.csv")
-OUTPUT_DIR = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed")
+INPUT_FILE = Path("data/processed/matrice_mcdm_finale.csv")
+OUTPUT_DIR = Path("data/processed")
 OUTPUT_RESULTS = OUTPUT_DIR / "topsis_sensibilite.csv"
 OUTPUT_GRAPH_DIR = OUTPUT_DIR / "figures"
 
