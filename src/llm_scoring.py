@@ -2,7 +2,6 @@
 Étape 2 & 3 : Labélisation et Notation des chunks via LLM (Groq).
 - Windowed Scoring (3 chunks : précédent, cible, suivant)
 - Boucle sur tous les critères détectés
-Auteur : Toi (tout seul !)
 """
 
 import os
@@ -13,8 +12,19 @@ from pathlib import Path
 from groq import Groq
 
 # --- CONFIGURATION ---
-# ⚠️ Pense à mettre ta clé dans le .env et à la retirer du code avant de commit sur GitHub !
-client = Groq(api_key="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")
+# --- CHARGEMENT DES VARIABLES D'ENVIRONNEMENT ---
+load_dotenv()  # Charge le fichier .env
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+if not GROQ_API_KEY:
+    raise ValueError(
+        "❌ GROQ_API_KEY manquante.\n"
+        "   → Créez un fichier .env à la racine du projet.\n"
+        "   → Copiez le contenu de .env.example et ajoutez votre clé."
+    )
+
+client = Groq(api_key=GROQ_API_KEY)
 
 INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_filtres.csv")
 OUTPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_scored.csv")
