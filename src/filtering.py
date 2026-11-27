@@ -9,8 +9,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 # --- CONFIGURATION ---
-INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_bruts.csv")  # Adapte le nom
-OUTPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_filtres.csv")
+INPUT_FILE = Path("data/processed/chunks_bruts.csv")  # Adapte le nom
+OUTPUT_FILE = Path("data/processed/chunks_filtres.csv")
 
 # Nombre minimum de mots-clés distincts pour garder un chunk
 MIN_KEYWORDS_MATCHED = 3
