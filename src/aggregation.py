@@ -8,8 +8,8 @@ import numpy as np
 from pathlib import Path
 
 # --- CONFIGURATION ---
-INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_scored.csv")  # Adapte le nom si tu l'as nommé autrement
-OUTPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/scores_agreges.csv")
+INPUT_FILE = Path("data/processed/chunks_scored.csv")  # Adapte le nom si tu l'as nommé autrement
+OUTPUT_FILE = Path("data/processed/scores_agreges.csv")
 
 def main():
     # 1. Charger les données
