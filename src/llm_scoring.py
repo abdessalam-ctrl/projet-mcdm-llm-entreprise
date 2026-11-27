@@ -27,8 +27,8 @@ if not GROQ_API_KEY:
 
 client = Groq(api_key=GROQ_API_KEY)
 
-INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_filtres.csv")
-OUTPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/chunks_scored.csv")
+INPUT_FILE = Path("data/processed/chunks_filtres.csv")
+OUTPUT_FILE = Path("data/processed/chunks_scored.csv")
 
 MODEL_NAME = "openai/gpt-oss-20b"
 SLEEP_TIME = 1.5
