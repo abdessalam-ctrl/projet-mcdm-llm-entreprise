@@ -12,8 +12,8 @@ import numpy as np
 from pathlib import Path
 
 # --- CONFIGURATION ---
-INPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/raw/structured_data_donnees_financieres.csv")
-OUTPUT_DIR = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed")
+INPUT_FILE = Path("data/raw/structured_data_donnees_financieres.csv")
+OUTPUT_DIR = Path("data/processed")
 OUTPUT_NORMALIZED = OUTPUT_DIR / "financial_normalized.csv"
 OUTPUT_MATRIX = OUTPUT_DIR / "matrice_mcdm_finale.csv"
 
