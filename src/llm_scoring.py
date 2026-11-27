@@ -9,6 +9,7 @@ import time
 import json
 import pandas as pd
 from pathlib import Path
+from dotenv import load_dotenv
 from groq import Groq
 
 # --- CONFIGURATION ---
