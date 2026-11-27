@@ -11,8 +11,8 @@ from pathlib import Path
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # --- CONFIGURATION ---
-RAW_DATA_DIR = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/raw")
-OUTPUT_DIR = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed")
+RAW_DATA_DIR = Path("data/raw")
+OUTPUT_DIR = Path("data/processed")
 OUTPUT_FILE = OUTPUT_DIR / "chunks_bruts.csv"
 
 # Paramètres du chunking
