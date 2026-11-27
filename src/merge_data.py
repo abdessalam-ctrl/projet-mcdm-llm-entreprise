@@ -7,9 +7,9 @@ import pandas as pd
 from pathlib import Path
 
 # --- CONFIGURATION ---
-FINANCIAL_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/financial_normalized.csv")
-ESG_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/scores_agreges.csv")
-OUTPUT_FILE = Path("/Users/abdessalamabdessalam/Downloads/gem-data/data/processed/matrice_mcdm_finale.csv")
+FINANCIAL_FILE = Path("data/processed/financial_normalized.csv")
+ESG_FILE = Path("data/processed/scores_agreges.csv")
+OUTPUT_FILE = Path("data/processed/matrice_mcdm_finale.csv")
 
 
 def clean_numeric_column(series):
