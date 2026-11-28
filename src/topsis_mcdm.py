@@ -2,8 +2,7 @@
 Implémentation complète de la méthode TOPSIS (Technique for Order of Preference
 by Similarity to Ideal Solution) pour l'évaluation multicritère des entreprises.
 
-Auteur : Toi (tout seul !)
-Source : Hwang & Yoon (1981), méthode classique TOPSIS
+Source : Hwang & Yoon (1981), méthode  TOPSIS
 """
 
 import pandas as pd
