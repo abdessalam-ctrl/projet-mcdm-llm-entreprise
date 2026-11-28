@@ -1,6 +1,6 @@
 # 🏢 Évaluation Multicritère de la Performance des Entreprises : Approche Hybride MCDM-LLM
 
-> **Projet réalisé dans le cadre du cursus IA & Machine Learning - École Centrale**
+> **Projet réalisé dans le cadre du Module Machine Learning - École Centrale Casablanca**
 > 
 > Évaluation de la performance globale de 4 majors pétrolières en combinant données financières structurées et données textuelles non structurées analysées par un LLM, via la méthode multicritère TOPSIS.
 
