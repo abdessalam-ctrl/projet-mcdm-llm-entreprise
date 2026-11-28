@@ -58,66 +58,6 @@ Ces 4 entreprises représentent **4 modèles stratégiques distincts**, ce qui p
 ## 3. Méthodologie Globale
 
 Le pipeline se décompose en **7 étapes séquentielles** :
-# 🏢 Évaluation Multicritère de la Performance des Entreprises : Approche Hybride MCDM-LLM
-
-> **Projet réalisé dans le cadre du cursus IA & Machine Learning - École Centrale**
-> 
-> Évaluation de la performance globale de 4 majors pétrolières en combinant données financières structurées et données textuelles non structurées analysées par un LLM, via la méthode multicritère TOPSIS.
-
----
-
-## 📑 Table des matières
-
-1. [Contexte et Problématique](#1-contexte-et-problématique)
-2. [Choix du Secteur et des Entreprises](#2-choix-du-secteur-et-des-entreprises)
-3. [Méthodologie Globale](#3-méthodologie-globale)
-4. [Fondements Théoriques](#4-fondements-théoriques)
-5. [Explication Détaillée des Scripts](#5-explication-détaillée-des-scripts)
-6. [Défis Rencontrés et Solutions](#6-défis-rencontrés-et-solutions)
-7. [Résultats et Interprétation](#7-résultats-et-interprétation)
-8. [Structure du Dépôt](#8-structure-du-dépôt)
-9. [Installation et Exécution](#9-installation-et-exécution)
-10. [Livrables](#10-livrables)
-
----
-
-## 1. Contexte et Problématique
-
-L'évaluation de la performance d'une entreprise ne se limite plus aux seuls indicateurs financiers. Les investisseurs, régulateurs et parties prenantes exigent désormais une vision holistique intégrant des dimensions **extra-financières** (Environnement, Social, Gouvernance - ESG). Or, ces informations sont souvent **enfouies dans des documents non structurés** (rapports annuels, rapports de durabilité, sites web) et sont difficilement exploitables par des méthodes quantitatives classiques.
-
-**Problématique :** Comment évaluer objectivement et de manière reproductible la performance globale d'entreprises, en combinant des données hétérogènes (chiffres structurés et texte non structuré) ?
-
-**Notre réponse :** Une approche hybride qui utilise :
-- Des **données structurées** (ratios financiers) traitées par des méthodes statistiques classiques.
-- Des **données non structurées** (rapports PDF) analysées par un **Grand Modèle de Langage (LLM)** pour en extraire des scores ESG.
-- Une **méthode MCDM (TOPSIS)** pour agréger ces critères hétérogènes en un classement unique et interprétable.
-
----
-
-## 2. Choix du Secteur et des Entreprises
-
-### 2.1 Pourquoi le secteur de l'énergie ?
-
-Le secteur pétrolier et gazier a été choisi pour trois raisons principales :
-
-1. **Enjeu environnemental majeur :** C'est le secteur le plus scruté en matière d'émissions de carbone (Scope 1, 2, 3) et de transition énergétique. Les rapports de durabilité y sont particulièrement détaillés, ce qui fournit une matière riche pour le LLM.
-2. **Hétérogénéité des stratégies :** Les majors pétrolières ont des stratégies de transition très différentes (TotalEnergies mise sur le solaire et l'éolien, Shell sur le gaz naturel, Aramco reste focalisé sur les hydrocarbures). Cette diversité rend le classement MCDM pertinent.
-3. **Disponibilité et qualité des données :** Les entreprises cotées publient des rapports annuels et de durabilité normalisés (CSRD en Europe, SASB au niveau international), ce qui garantit une base de données fiable et comparable.
-
-### 2.2 Pourquoi ces 4 entreprises ?
-
-- **Shell** (Royaume-Uni) : Leader européen, stratégie de transition modérée.
-- **Eni** (Italie) : Fortement engagé dans les renouvelables (solaire, éolien).
-- **TotalEnergies** (France) : Stratégie multi-énergies (pétrole, gaz, renouvelables, électricité).
-- **Saudi Aramco** (Arabie Saoudite) : Le plus grand producteur mondial, stratégie focalisée sur les hydrocarbures.
-
-Ces 4 entreprises représentent **4 modèles stratégiques distincts**, ce qui permet de tester la robustesse de notre modèle face à des profils variés.
-
----
-
-## 3. Méthodologie Globale
-
-Le pipeline se décompose en **7 étapes séquentielles** :
 ┌─────────────────────────────────────────────────────────────────┐
 │ 1. EXTRACTION PDF → Chunking sémantique + Context Header │
 │ (PyMuPDF + RecursiveCharacterTextSplitter) │
