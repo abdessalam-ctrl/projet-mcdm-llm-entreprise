@@ -1,6 +1,5 @@
 """
 Agrégation des scores LLM par entreprise et par critère.
-Auteur : Toi (tout seul !)
 """
 
 import pandas as pd
@@ -8,7 +7,7 @@ import numpy as np
 from pathlib import Path
 
 # --- CONFIGURATION ---
-INPUT_FILE = Path("data/processed/chunks_scored.csv")  # Adapte le nom si tu l'as nommé autrement
+INPUT_FILE = Path("data/processed/chunks_scored.csv")  
 OUTPUT_FILE = Path("data/processed/scores_agreges.csv")
 
 def main():
