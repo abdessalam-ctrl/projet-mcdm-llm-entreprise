@@ -4,7 +4,6 @@ Prétraitement des données financières structurées.
 - Gestion des valeurs manquantes
 - Normalisation vectorielle (pour TOPSIS)
 - Préparation de la matrice finale
-Auteur : Toi (tout seul !)
 """
 
 import pandas as pd
@@ -109,7 +108,7 @@ def main():
     # 4. Gérer les NaN
     df = handle_missing_values(df)
 
-    # 5. Sauvegarder la version brute sélectionnée (utile pour le rapport)
+    # 5. Sauvegarder la version brute sélectionnée 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUTPUT_DIR / "financial_selected.csv", index=False, encoding="utf-8")
     print(f"\n💾 Données sélectionnées sauvegardées : financial_selected.csv")
@@ -130,7 +129,7 @@ def main():
     print("="*60)
     print(df_norm_renamed.to_string(index=False))
 
-    # 10. Sauvegarde de la matrice finale (à fusionner avec les scores LLM)
+    # 10. Sauvegarde de la matrice finale 
     print("\n" + "="*60)
     print("🔗 PROCHAINE ÉTAPE : Fusionner avec les scores LLM")
     print("="*60)
