@@ -1,6 +1,5 @@
 """
 Extraction et Chunking AMÉLIORÉ (Sémantique + Context Header)
-Auteur : Toi (tout seul !)
 """
 
 import os
