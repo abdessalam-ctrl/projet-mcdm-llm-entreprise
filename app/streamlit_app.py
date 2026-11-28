@@ -23,11 +23,22 @@ st.set_page_config(
 )
 
 # --- CHEMINS ---
-BASE_DIR = Path(__file__).parent.parent  # Remonte à la racine du projet
+# --- DÉTECTION ROBUSTE DE LA RACINE DU PROJET ---
+def find_project_root():
+    """Remonte les dossiers jusqu'à trouver celui qui contient 'src/' et 'data/'."""
+    current = Path(__file__).resolve().parent
+    for _ in range(5):  # Remonter max 5 niveaux
+        if (current / "src").exists() and (current / "data").exists():
+            return current
+        current = current.parent
+    # Fallback : racine du dépôt (pour Streamlit Cloud)
+    return Path(__file__).resolve().parent.parent
+
+BASE_DIR = find_project_root()
 DATA_DIR = BASE_DIR / "data"
 PROCESSED_DIR = DATA_DIR / "processed"
 RAW_DIR = DATA_DIR / "raw"
-BACKGROUND_IMAGE = BASE_DIR / "app" / "background.jpg"  # <-- image de fond
+BACKGROUND_IMAGE = BASE_DIR / "app" / "background.jpg"
 
 
 # ============================================================
