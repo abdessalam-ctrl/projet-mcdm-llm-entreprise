@@ -248,7 +248,7 @@ def run_script(script_path, description, log_container, progress_bar):
 
 def run_pipeline_step(step_name, script_name, log_container, progress_bar):
     """Lance une étape spécifique du pipeline."""
-    script_path = BASE_DIR / script_name
+    script_path = BASE_DIR / "src" / script_name
     return run_script(script_path, step_name, log_container, progress_bar)
 
 
