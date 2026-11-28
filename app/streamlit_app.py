@@ -1,7 +1,6 @@
 """
 Application Streamlit PRO - Pipeline MCDM-LLM interactif.
 Permet de lancer chaque étape du pipeline et de suivre l'avancement en temps réel.
-Auteur : Toi (tout seul !)
 """
 
 import streamlit as st
@@ -24,11 +23,11 @@ st.set_page_config(
 )
 
 # --- CHEMINS ---
-BASE_DIR = Path("/Users/abdessalamabdessalam/Downloads/gem-data")#.parent.parent  # Remonte à la racine du projet
+BASE_DIR = Path(__file__).parent.parent  # Remonte à la racine du projet
 DATA_DIR = BASE_DIR / "data"
 PROCESSED_DIR = DATA_DIR / "processed"
 RAW_DIR = DATA_DIR / "raw"
-BACKGROUND_IMAGE = BASE_DIR / "app" / "background.jpg"  # <-- Ton image de fond
+BACKGROUND_IMAGE = BASE_DIR / "app" / "background.jpg"  # <-- image de fond
 
 
 # ============================================================
@@ -419,7 +418,7 @@ def main():
         st.markdown("""
         ### 🎯 Objectif
         Évaluer la performance de 4 majors pétrolières (Shell, Eni, TotalEnergies, Saudi Aramco)
-        en combinant données financières et scores ESG extraits par LLM.
+        en combinant données financières (data structurée) et scores ESG extraits par LLM (data non structurée).
 
         ### 🔬 Pipeline
         1. **Extraction** : PDFs → chunks sémantiques
