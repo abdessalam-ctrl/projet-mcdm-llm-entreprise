@@ -16,7 +16,7 @@ OUTPUT_DIR = Path("data/processed")
 OUTPUT_FILE = OUTPUT_DIR / "chunks_bruts.csv"
 
 # Paramètres du chunking
-CHUNK_SIZE = 1400       # Taille cible en caractères
+CHUNK_SIZE = 1000       # Taille cible en caractères
 CHUNK_OVERLAP = 200     # Chevauchement pour ne pas perdre le fil
 
 
