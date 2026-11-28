@@ -1,7 +1,6 @@
 """
 Analyse de sensibilité du TOPSIS : test de 4 scénarios de pondération.
 Permet de vérifier la robustesse du classement final.
-Auteur : Toi (tout seul !)
 """
 
 import pandas as pd
