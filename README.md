@@ -58,6 +58,7 @@ Ces 4 entreprises représentent **4 modèles stratégiques distincts**, ce qui p
 ## 3. Méthodologie Globale
 
 Le pipeline se décompose en **7 étapes séquentielles** :
+
 ┌─────────────────────────────────────────────────────────────────┐
 │ 1. EXTRACTION PDF → Chunking sémantique + Context Header │
 │ (PyMuPDF + RecursiveCharacterTextSplitter) │
@@ -107,7 +108,7 @@ Les rapports annuels font parfois 500 pages. Un LLM a une fenêtre de contexte l
 2. Si trop long, couper aux phrases (`. `, `? `, `! `).
 3. En dernier recours, couper aux mots.
 
-Un **chevauchement (overlap) de 200 caractères** est ajouté pour ne pas perdre le contexte à la frontière entre deux chunks.
+Un **chevauchement (overlap) de 200 caractères** est ajouté pour ne pas perdre le contexte à la frontière entre deux chunks. La taille cible des chunks est fixée à **1000 caractères**, ce qui correspond à environ 250 tokens par chunk, un compromis idéal entre richesse contextuelle et limite de tokens de l'API gratuite.
 
 ### 4.2 Le Context Header
 
@@ -121,7 +122,7 @@ Pour ne pas envoyer 250 Mo de texte au LLM (coûteux et lent), on filtre les chu
 2. **Filtre de densité :** Le chunk doit contenir au moins **3 mots-clés distincts** liés aux critères ESG (carbon, emission, safety, board, etc.).
 3. **Déduplication TF-IDF :** Calcul de la similarité cosinus entre tous les chunks. Si deux chunks sont similaires à plus de 75%, on ne garde que le premier (élimine les répétitions).
 
-**Résultat :** Passage de ~2600 chunks bruts à ~140 chunks pertinents.
+**Résultat :** Passage de ~2116 chunks bruts à ~40 chunks pertinents (10 par entreprise).
 
 ### 4.4 Le Scoring LLM (Windowed Scoring)
 
@@ -178,7 +179,7 @@ Si le classement reste stable entre les scénarios, il est **robuste**. S'il cha
 **Fonctions clés :**
 - `extract_text_with_pages()` : Utilise PyMuPDF (`fitz`) pour extraire le texte page par page.
 - `clean_text()` : Nettoie les sauts de ligne multiples et les espaces.
-- `chunk_with_context()` : Utilise `RecursiveCharacterTextSplitter` avec `chunk_size=1400` et `overlap=200`, puis ajoute le header de contexte.
+- `chunk_with_context()` : Utilise `RecursiveCharacterTextSplitter` avec `chunk_size=1000` et `overlap=200`, puis ajoute le header de contexte.
 
 ### 5.2 `src/filtering.py` — Filtrage des Chunks
 
@@ -285,13 +286,13 @@ Si le classement reste stable entre les scénarios, il est **robuste**. S'il cha
 
 ### 6.1 Défi Majeur : Limitation des Tokens LLM
 
-**Problème :** Nous avons utilisé une **clé API Groq gratuite** (tier de test), qui impose une limite stricte de tokens par minute et par jour. Avec 2600 chunks bruts et 4 entreprises, le volume total de texte représentait **plusieurs millions de tokens**, largement au-delà de la limite gratuite.
+**Problème :** Nous avons utilisé une **clé API Groq gratuite** (tier de test), qui impose une limite stricte de tokens par minute et par jour. Avec 2116 chunks bruts et 4 entreprises, le volume total de texte représentait **plusieurs millions de tokens**, largement au-delà de la limite gratuite.
 
 **Impact :** Impossible de scorer l'intégralité des rapports. Il fallait réduire drastiquement le volume de données non structurées traitées.
 
 **Solutions mises en place :**
 
-1. **Filtrage agressif :** Passage de 2600 chunks à ~140 chunks via :
+1. **Filtrage agressif :** Passage de 2116 chunks à ~40 chunks via :
    - Filtre de densité (minimum 3 mots-clés distincts par chunk).
    - Déduplication TF-IDF (seuil 0.75).
    - Limitation à 10 chunks maximum par entreprise.
@@ -304,7 +305,7 @@ Si le classement reste stable entre les scénarios, il est **robuste**. S'il cha
 
 **Conséquence sur les résultats :** Le nombre réduit de chunks (10 par entreprise) limite la représentativité des scores ESG. Certains critères (notamment la Gouvernance) sont sous-représentés dans les rapports annuels classiques, ce qui a nécessité l'ajout de rapports de gouvernance dédiés (voir section 6.3).
 
-**Perspective d'amélioration :** Avec une clé API payante (ou un modèle open-source hébergé localement comme Llama 3.1 70B), il serait possible de traiter l'intégralité des rapports (2600 chunks) et d'obtenir des scores ESG beaucoup plus robustes.
+**Perspective d'amélioration :** Avec une clé API payante (ou un modèle open-source hébergé localement comme Llama 3.1 70B), il serait possible de traiter l'intégralité des rapports (2116 chunks) et d'obtenir des scores ESG beaucoup plus robustes.
 
 ### 6.2 Défi : Qualité du Chunking
 
