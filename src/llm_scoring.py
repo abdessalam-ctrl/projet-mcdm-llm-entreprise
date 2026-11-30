@@ -30,7 +30,7 @@ client = Groq(api_key=GROQ_API_KEY)
 INPUT_FILE = Path("data/processed/chunks_filtres.csv")
 OUTPUT_FILE = Path("data/processed/chunks_scored.csv")
 
-MODEL_NAME = "openai/gpt-oss-120b"
+MODEL_NAME = "openai/gpt-oss-20b"
 SLEEP_TIME = 1.5
 WINDOW_SIZE = 1  # 1 chunk avant + 1 chunk après = fenêtre de 3
 
