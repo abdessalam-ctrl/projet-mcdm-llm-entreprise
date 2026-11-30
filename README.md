@@ -426,3 +426,27 @@ Cette analyse confirme l'intérêt de l'approche hybride : **le classement final
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
+## 9. Installation et Exécution
+
+## 9.1 Prérequis
+
+Python 3.10+
+Une clé API Groq (gratuite sur console.groq.com)
+
+## 9.2 Installation
+
+# 1. Cloner le dépôt
+git clone https://github.com/[ton-pseudo]/[nom-du-repo]](https://github.com/abdessalam-ctrl/projet-mcdm-llm-entreprise.git
+cd projet-mcdm-llm-entreprise
+
+# 2. Créer un environnement virtuel
+python -m venv venv
+source venv/bin/activate        # Mac/Linux
+venv\Scripts\activate           # Windows
+
+# 3. Installer les dépendances
+pip install -r requirements.txt
+
+# 4. Configurer les clés API
+# Éditer .env et ajouter votre clé Groq
